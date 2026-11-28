@@ -42,13 +42,22 @@
     .x{width:34px;height:34px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);color:var(--muted);font-size:13px;flex:none}
 
     /* ---------- Login gate ---------- */
-    .gate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;background:radial-gradient(900px 520px at 10% -12%,rgba(124,92,231,.26),transparent 60%),var(--bg)}
+    .gate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow:auto;background:radial-gradient(ellipse at 12% 8%,rgba(139,92,246,.28),transparent 42%),radial-gradient(ellipse at 92% 88%,rgba(34,211,238,.12),transparent 38%),#080910}
     .gate.hide{display:none}
-    .gate-card{width:min(420px,100%);padding:30px 26px;border-radius:26px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(18px);animation:pop .35s cubic-bezier(.2,.8,.2,1) both}
-    .auth-tabs{display:flex;gap:8px;margin:18px 0 6px}
+    .gate-card{position:relative;isolation:isolate;overflow:hidden;width:min(430px,100%);padding:30px 26px 26px;border-radius:30px;background:linear-gradient(145deg,rgba(29,27,48,.96),rgba(13,15,25,.97) 58%,rgba(18,23,35,.97));border:1px solid rgba(196,181,253,.2);box-shadow:0 28px 90px rgba(0,0,0,.58),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(22px);animation:pop .42s cubic-bezier(.2,.8,.2,1) both}
+    .gate-card:before{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-110px;top:-125px;border-radius:50%;background:rgba(139,92,246,.22);filter:blur(4px);pointer-events:none}
+    .gate-card:after{content:"";position:absolute;z-index:-1;width:180px;height:180px;left:-110px;bottom:-115px;border-radius:50%;background:rgba(34,211,238,.11);filter:blur(8px);pointer-events:none}
+    .gate-brand{display:flex;align-items:center;gap:13px}
+    .gate-brand .logo{width:48px;height:48px;border-radius:17px;font-size:23px}
+    .gate-brand-name{font-size:19px;font-weight:900;letter-spacing:1.1px}
+    .gate-kicker{margin-top:5px;color:#a8adbf;font-size:11px;letter-spacing:1.7px;text-transform:uppercase}
+    .gate-welcome{font-size:23px;font-weight:850;letter-spacing:-.6px;margin:26px 0 3px}
+    .gate-subtitle{font-size:12.5px;color:#9da4b8;margin-bottom:17px}
+    .phone-auth{margin-top:10px;width:100%;border:1px solid rgba(103,232,249,.28);background:linear-gradient(120deg,rgba(103,232,249,.10),rgba(167,139,250,.10));border-radius:14px;padding:12px;font-weight:800}
+    .auth-tabs{display:flex;gap:7px;margin:0 0 15px;padding:5px;border-radius:15px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06)}
     .auth-tabs .tab{flex:1}
-    .tab{background:rgba(255,255,255,.05);color:#aeb3c0;padding:11px 14px;border-radius:13px;font-size:13px;font-weight:700;border:1px solid transparent;transition:.2s}
-    .tab.active{background:linear-gradient(120deg,rgba(167,139,250,.25),rgba(124,92,231,.12));color:#f0eaff;border-color:rgba(167,139,250,.35)}
+    .tab{background:transparent;color:#9299aa;padding:11px 14px;border-radius:11px;font-size:13px;font-weight:750;border:1px solid transparent;transition:.2s}
+    .tab.active{background:linear-gradient(120deg,#b9a5ff,#8060e8);color:#171027;border-color:rgba(255,255,255,.2);box-shadow:0 7px 20px rgba(124,92,231,.22)}
     .account-line{font-size:12px;color:#d6c9ff;background:rgba(124,92,231,.12);border:1px solid rgba(167,139,250,.3);border-radius:12px;padding:10px 12px;margin-top:12px;word-break:break-all}
 
     /* ---------- Brand ---------- */
@@ -56,8 +65,7 @@
     .logo{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;font-size:20px;font-weight:900;color:#120d24;background:linear-gradient(145deg,#ddd6fe,#8b5cf6);box-shadow:0 10px 28px rgba(139,92,246,.45)}
 
     /* ---------- App shell (phone-width column) ---------- */
-    .app{width:min(100%,760px);max-width:760px;margin:0 auto;padding:20px clamp(14px,3vw,28px) 48px;min-height:100vh}
-    @media(min-width:900px){.app{width:min(100%,920px);max-width:920px}.card{padding:22px}}
+    .app{max-width:480px;margin:0 auto;padding:16px 16px 40px;min-height:100vh}
     .topbar{display:flex;align-items:center;justify-content:space-between;padding:4px 2px 14px}
     .menu-btn{width:44px;height:44px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;transition:.2s}
     .menu-btn:hover{background:rgba(255,255,255,.14)}
@@ -81,10 +89,7 @@
     .ads{position:relative;overflow:hidden;padding:0;margin-top:14px;border-radius:20px}
     .ads-track{display:flex;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
     .ads-slide{flex:0 0 100%;min-width:100%}
-    .ads-slide img{width:100%;display:block;max-height:230px;aspect-ratio:16/7;object-fit:cover}
-    .ads-slide iframe{width:100%;display:block;aspect-ratio:16/9;min-height:190px;max-height:360px;border:0;background:#000}
-    .ads{touch-action:pan-y;user-select:none}
-    @media(min-width:700px){.ads-slide img{max-height:300px}.ads-slide iframe{min-height:280px}}
+    .ads-slide img{width:100%;display:block;max-height:190px;object-fit:cover}
     .ads-dots{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;gap:6px}
     .ads-dots span{width:7px;height:7px;border-radius:50%;background:#ffffff55;cursor:pointer;transition:.3s}
     .ads-tag{position:absolute;top:10px;right:12px;font-size:10px;letter-spacing:.7px;background:rgba(0,0,0,.55);color:#ddd;padding:3px 8px;border-radius:99px;backdrop-filter:blur(4px)}
@@ -158,15 +163,316 @@
     @keyframes fade{from{opacity:0}to{opacity:1}}
     @keyframes shine{0%{transform:translateX(-30%)}50%{transform:translateX(30%)}100%{transform:translateX(-30%)}}
     @media (max-width:420px){.amount{font-size:40px}.quick{gap:8px}.qa{font-size:11.5px}}
-  </style>
+  
+    /* ===== Splash animation (wallet opens, cash, card flip) ===== */
+    #splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;
+      background:radial-gradient(circle at 50% 35%,#ffffff 0%,#fdf2f8 100%);transition:opacity .5s ease}
+    #splash.sp-out{opacity:0;pointer-events:none}
+    #splash .sp-scene{position:relative;width:100vw;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1400px;overflow:hidden}
+    .sp-lockup{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10}
+    .sp-icon{position:relative;width:172px;height:172px;border-radius:40px;background:linear-gradient(145deg,#fb7185 0%,#c026d3 52%,#4c1d95 100%);
+      box-shadow:0 24px 48px -12px rgba(244,63,94,.5),0 12px 24px -8px rgba(15,23,42,.25),inset 0 2px 3px rgba(255,255,255,.55),inset 0 -4px 8px rgba(0,0,0,.35);
+      display:flex;align-items:center;justify-content:center;perspective:700px}
+    .sp-icon::before{content:'';position:absolute;inset:10px;border-radius:31px;background:linear-gradient(165deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.03) 45%,rgba(0,0,0,.15) 100%);border:1px solid rgba(255,255,255,.28);pointer-events:none}
+    .sp-assembly{position:relative;width:112px;height:88px;transform-style:preserve-3d}
+    .sp-assembly svg{width:100%;height:100%;overflow:visible;display:block}
+    .sp-back{position:absolute;inset:0;z-index:2}
+    .sp-notes{position:absolute;inset:0;z-index:4;pointer-events:none}
+    .sp-note{position:absolute;top:22px;left:22px;width:76px;height:44px;border-radius:7px;background:linear-gradient(135deg,#34d399 0%,#059669 65%,#065f46 100%);
+      border:1.5px solid rgba(236,253,245,.85);box-shadow:0 6px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:space-between;padding:4px 7px;
+      color:#ecfdf5;font-weight:800;font-size:11px;opacity:0;transform:scale(.85);will-change:transform,opacity}
+    .sp-note::after{content:'';position:absolute;inset:4px;border-radius:4px;border:1px dashed rgba(236,253,245,.45)}
+    .sp-note small{font-size:8px;opacity:.8;font-weight:600}
+    .sp-flap{position:absolute;inset:0;z-index:8;transform-origin:12px 50%;transform-style:preserve-3d;will-change:transform}
+    .sp-flap svg{width:100%;height:100%;overflow:visible;display:block}
+    .sp-title{margin-top:22px;font-size:30px;letter-spacing:-.02em;color:#1e2436;z-index:5}
+    .sp-title b{font-weight:800}.sp-title span{font-weight:400}
+    .sp-card{position:fixed;top:50%;left:50%;width:136px;height:86px;margin-top:-66px;margin-left:-68px;transform-style:preserve-3d;z-index:5;pointer-events:none;opacity:0;will-change:transform,opacity}
+    .sp-card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;border-radius:14px}
+    .sp-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(15,23,42,.45),inset 0 1px 1px rgba(255,255,255,.45)}
+    .sp-front{background:linear-gradient(135deg,#e11d48 0%,#7e22ce 55%,#1e1b4b 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px}
+    .sp-front::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.24) 45%,rgba(253,164,175,.3) 50%,transparent 75%);transform:translateX(-120%);pointer-events:none}
+    .sp-card.shimmer .sp-front::after{animation:spGlare .75s ease-out forwards}
+    @keyframes spGlare{0%{transform:translateX(-120%)}100%{transform:translateX(130%)}}
+    .sp-back-face{background:linear-gradient(135deg,#4c1d95 0%,#1e1b4b 100%);transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:space-between;padding:10px 0;color:#cbd5e1}
+    .sp-top{display:flex;align-items:center;justify-content:space-between}
+    .sp-brand{display:flex;align-items:center;gap:6px}
+    .sp-mini{width:20px;height:20px;border-radius:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center}
+    .sp-mini svg{width:14px;height:14px}
+    .sp-name{font-size:8px;font-weight:700;letter-spacing:.3px}
+    .sp-contactless{width:14px;height:14px;opacity:.85}
+    .sp-mid{display:flex;align-items:center;gap:8px;margin:auto 0}
+    .sp-chip{width:16px;height:12px;border-radius:3px;background:linear-gradient(135deg,#fde68a,#fbbf24)}
+    .sp-num{font-size:9px;font-family:monospace;letter-spacing:2px}
+    .sp-bottom{display:flex;align-items:flex-end;justify-content:space-between}
+    .sp-type{font-size:6.5px;text-transform:uppercase;letter-spacing:1.5px;opacity:.8}
+    .sp-dots{display:flex}
+    .sp-dots i{width:10px;height:10px;border-radius:50%;display:block}
+    .sp-dots i+i{margin-left:-4px}
+    .sp-stripe{width:100%;height:16px;background:rgba(2,6,23,.9);margin-top:4px}
+    .sp-sig{display:flex;align-items:center;justify-content:space-between;padding:0 12px}
+    .sp-sig span.bar{height:12px;width:64px;background:rgba(226,232,240,.85);border-radius:2px}
+    .sp-sig span.cvv{font-size:7px;font-family:monospace;color:#94a3b8}
+    .sp-foot{padding:0 12px;font-size:6px;color:#94a3b8;letter-spacing:1.5px;text-transform:uppercase}
+    @media (prefers-reduced-motion: reduce){#splash{display:none !important}}
+  
+    /* ===== Home layout (search, scan banner, recommended, bottom bar) ===== */
+    .app{padding-bottom:130px}
+    .top-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+    .top-row .avatar{width:44px;height:44px;border-radius:50%;font-size:15px;flex:none}
+    .search{position:relative;flex:1;min-width:0}
+    .s-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;color:#9097a9;pointer-events:none}
+    .s-input{width:100%;border:1px solid rgba(255,255,255,.1);border-radius:99px;padding:13px 16px 13px 42px;background:rgba(20,22,32,.72);color:var(--text);outline:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);user-select:text}
+    .s-input:focus{border-color:rgba(167,139,250,.6)}
+    .s-input::placeholder{color:#7d8498}
+    .search-drop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:30;display:none;max-height:320px;overflow:auto;padding:8px;border-radius:20px;background:#15171f;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .s-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px;border-radius:14px;text-align:left}
+    .s-item:hover{background:var(--glass2)}
+    .s-item b{display:block;font-size:14px}
+    .s-item small{color:var(--muted);font-size:12px}
+    .greet{font-size:13px;color:#c9cdd9;margin:2px 4px 0}
+    .scan-banner{display:block;position:relative;width:100%;margin-top:12px;border:0;border-radius:30px;padding:26px 24px;min-height:196px;overflow:hidden;text-align:left;color:#fff;background:linear-gradient(160deg,#2b1f55 0%,#120e26 70%);box-shadow:0 26px 60px rgba(60,30,140,.35),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+    .scan-banner::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 80%,rgba(167,139,250,.4),transparent 55%);pointer-events:none}
+    .scan-banner:hover:not(:disabled){transform:translateY(-2px)}
+    .scan-banner:disabled{opacity:.55}
+    .sb-text{position:relative;display:flex;flex-direction:column;font-size:46px;font-weight:900;line-height:.95;letter-spacing:-1.2px;text-transform:lowercase}
+    .sb-sub{position:relative;display:block;margin-top:14px;font-size:13px;color:#d6c9ff;max-width:60%}
+    .sb-qr{position:absolute;right:20px;bottom:20px;width:96px;height:96px;padding:10px;border-radius:20px;background:#fff;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+    .sb-qr svg{width:100%;height:100%;display:block}
+    .act-row{display:flex;gap:12px;margin-top:16px;align-items:stretch}
+    .act-2{margin-top:12px}
+    .round-btn{flex:none;width:112px;height:100px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;font-weight:700;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .2s,border-color .2s}
+    .wide-btn{flex:1;height:100px;border-radius:32px;font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .2s,border-color .2s}
+    .wide-btn.sm{height:64px;font-size:15px;border-radius:24px}
+    .round-btn:hover,.wide-btn:hover:not(:disabled){transform:translateY(-2px);border-color:rgba(167,139,250,.5)}
+    .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:26px 4px 10px}
+    .sec-head h2{font-size:18px}
+    .rec-row{display:flex;gap:18px;overflow-x:auto;padding:6px 4px 12px;scrollbar-width:none}
+    .rec-row::-webkit-scrollbar{display:none}
+    .rec{flex:none;display:flex;flex-direction:column;align-items:center;gap:10px;min-width:92px;background:none;font-size:13px;font-weight:600;color:#e8e9f3}
+    .rec .circle{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:850;color:#150d2b;background:linear-gradient(145deg,#ffffff,#b29cff);box-shadow:0 12px 24px rgba(0,0,0,.35),inset 0 2px 3px rgba(255,255,255,.5)}
+    .rec .nm{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bottom-nav{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;z-index:35;display:flex;justify-content:space-around;padding:10px 6px calc(12px + env(safe-area-inset-bottom));background:rgba(8,9,14,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+    .bn{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--muted);padding:4px 6px;min-width:56px}
+    .bn-ico{font-size:18px;line-height:1}
+    .bn.active{color:#c4b5fd}
+    .bn.active .bn-ico{filter:drop-shadow(0 0 8px rgba(167,139,250,.7))}
+  
+    /* ===== Square scan banner, bottom sheet, balance row ===== */
+    .scan-banner{aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;padding:28px 26px;border-radius:34px}
+    .sb-text{font-size:58px;line-height:.92}
+    .sb-sub{margin-top:auto;max-width:62%;font-size:13px}
+    .sb-qr{right:24px;bottom:24px;width:112px;height:112px}
+    #balanceModal{align-items:flex-end;padding:0}
+    .sheet-bottom{width:100%;max-width:480px;max-height:70vh;border-radius:30px 30px 0 0;padding:22px 20px 34px;animation:sheetUp .3s cubic-bezier(.2,.8,.2,1) both}
+    @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+    .bal-row{display:flex;align-items:center;gap:14px;padding:18px 4px 6px}
+    .bal-ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:24px;font-weight:900;color:#150d2b;background:linear-gradient(145deg,#ffffff,#b29cff);flex:none}
+    .bal-info{flex:1;min-width:0}
+    .bal-title{font-size:16px;font-weight:600}
+    .bal-add{background:none;color:#fbbf24;font-size:13px;font-weight:700;padding:4px 0;margin-top:4px}
+    .bal-amt{font-size:24px;font-weight:800;white-space:nowrap}
+    /* ===== Scan & pay images, home background, payment success ===== */
+    .home-bg{position:fixed;inset:0;z-index:-1;display:none;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:var(--bg)}
+    .home-bg.on{display:block}
+    .sb-text-img{position:absolute;margin:0;font-size:58px;font-weight:900;line-height:.92;letter-spacing:-1.2px;text-transform:lowercase;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:none;z-index:1}
+    .sb-text-img[hidden]{display:none}
+    .sb-text-img span{display:block}
+    .scan-banner.has-img{padding:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#120e26}
+    .scan-banner.has-img::before,.scan-banner.has-img .sb-sub,.scan-banner.has-img .sb-qr,.scan-banner.has-img .sb-text{display:none}
+    .scan-banner.has-img{box-shadow:0 0 0 3px #000,0 0 26px 8px #000,0 26px 56px rgba(0,0,0,.95)}
+    .scan-banner.has-img .sb-text{text-shadow:0 4px 18px rgba(0,0,0,.6)}
+    .ads-track-wrap{position:relative}
+    .success-screen{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;overflow-y:auto;background:#eef6ee;color:#14291a}
+    .success-screen.show{display:flex;animation:ssIn .35s ease both}
+    @keyframes ssIn{from{opacity:0}to{opacity:1}}
+    .ss-top{background:#2e7d32;color:#fff;text-align:center;padding:44px 22px 90px}
+    .ss-tick{width:92px;height:92px;margin:0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+    .ss-tick svg{width:46px;height:46px}
+    .ss-title{font-size:21px;font-weight:800;margin-top:20px}
+    .ss-date{font-size:13px;color:#d9f5d6;margin-top:6px}
+    .ss-card{background:#fff;border-radius:22px;margin:-70px 18px 0;padding:20px;box-shadow:0 14px 40px rgba(0,0,0,.14)}
+    .ss-row{display:flex;align-items:center;gap:14px}
+    .ss-avatar{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:800;color:#fff;background:#2e7d32;flex:none;font-size:18px}
+    .ss-name{font-weight:700;font-size:16px;word-break:break-word}
+    .ss-id{font-size:12px;color:#6b7b6e;margin-top:3px;letter-spacing:.4px}
+    .ss-amt{font-size:34px;font-weight:850;margin:18px 0 6px;letter-spacing:-.6px}
+    .ss-actions{display:flex;border-top:1px solid #e3ece4;margin-top:14px;padding-top:6px}
+    .ss-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:14px;color:#2e6b34;padding:12px 10px}
+    .ss-btn+.ss-btn{border-left:1px solid #e3ece4}
+    .ss-ads{position:relative;overflow:hidden;margin:18px 18px 0;border-radius:18px;background:#fff;padding-bottom:4px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .ss-ads .ads-dots{position:static;padding:8px 0 4px}
+    .ss-ads .ads-slide img{max-height:200px}
+    .ss-foot{margin-top:auto;padding:18px 18px calc(18px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e3ece4;position:sticky;bottom:0}
+    .ss-done{width:100%;padding:15px;border-radius:14px;background:#fff;font-weight:800;color:#5b21b6;font-size:15px;letter-spacing:.8px}
+  
+    .auth-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:10px;letter-spacing:1px;margin:16px 0 10px}
+    .auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:var(--line)}
+    .btn-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#202124;border:1px solid #dadce0;font-weight:700}
+    .btn-google:active{background:#f1f3f4}
+    .google-mark{font-weight:900;font-size:18px;color:#4285f4;font-family:Arial,sans-serif}
+    .ads-video-shell{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+    .ads-video,.offer-video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;pointer-events:none}
+    .video-mute{position:absolute;z-index:3;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:8px 11px;border-radius:999px;background:rgba(9,10,17,.78);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:800;backdrop-filter:blur(10px);box-shadow:0 5px 18px rgba(0,0,0,.3)}
+    .video-mute:active{transform:scale(.96)}
+    .video-mute .mute-icon{font-size:14px;line-height:1}
+</style>
 </head>
 <body>
+<!-- ============ Splash animation (plays on app open, tap to skip) ============ -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-scene">
+    <div class="sp-lockup">
+      <div class="sp-icon">
+        <div class="sp-assembly">
+          <div class="sp-back">
+            <svg viewBox="0 0 112 88"><rect x="8" y="14" width="88" height="66" rx="14" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.45)" stroke-width="1.6"/></svg>
+          </div>
+          <div class="sp-notes">
+            <div class="sp-note" id="spN1"><span>₹</span><small>500</small></div>
+            <div class="sp-note" id="spN2"><span>₹</span><small>500</small></div>
+            <div class="sp-note" id="spN3"><span>₹</span><small>500</small></div>
+          </div>
+          <div class="sp-flap" id="spFlap">
+            <svg viewBox="0 0 112 88">
+              <defs>
+                <filter id="spGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+              <rect x="8" y="18" width="88" height="62" rx="14" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.58)" stroke-width="1.8"/>
+              <rect x="74" y="40" width="26" height="18" rx="9" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.68)" stroke-width="1.5"/>
+              <circle cx="83" cy="49" r="3" fill="#ffffff"/>
+              <path d="M31 68 L49 27 C51 23 55 23 57 27 L75 68" fill="none" stroke="#ffffff" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#spGlow)"/>
+              <path d="M39 55 L58 55" fill="none" stroke="#fda4af" stroke-width="6.2" stroke-linecap="round" filter="url(#spGlow)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="sp-title"><b>Antru</b> <span>Wallet</span></div>
+    </div>
+
+    <div class="sp-card" id="spCard">
+      <div class="sp-card-inner" id="spCardInner">
+        <div class="sp-face sp-front">
+          <div class="sp-top">
+            <div class="sp-brand">
+              <div class="sp-mini">
+                <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.8"/><path d="M8 16 L12 8 L16 16" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 13.5 L14.5 13.5" fill="none" stroke="#fda4af" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <span class="sp-name">Antru Wallet</span>
+            </div>
+            <svg class="sp-contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 16.5a5 5 0 0 1 0-9"/><path d="M12 19a9 9 0 0 1 0-14"/><path d="M15.5 21.5a13 13 0 0 1 0-19"/></svg>
+          </div>
+          <div class="sp-mid"><div class="sp-chip"></div><div class="sp-num">•••• 4829</div></div>
+          <div class="sp-bottom">
+            <span class="sp-type">Antru Black</span>
+            <div class="sp-dots"><i style="background:rgba(253,164,175,.9)"></i><i style="background:rgba(252,211,77,.9)"></i></div>
+          </div>
+        </div>
+        <div class="sp-face sp-back-face">
+          <div class="sp-stripe"></div>
+          <div class="sp-sig"><span class="bar"></span><span class="cvv">CVV •••</span></div>
+          <div class="sp-foot">Antru Wallet Network</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    const splash = document.getElementById('splash');
+    if (!splash) return;
+    const flap = document.getElementById('spFlap');
+    const notes = [document.getElementById('spN1'), document.getElementById('spN2'), document.getElementById('spN3')];
+    const card = document.getElementById('spCard');
+    const inner = document.getElementById('spCardInner');
+    const TOTAL = 1650 / 0.5; // same timing as the original animation (about 3.3 s)
+    let raf = null, finished = false;
+
+    const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+    const easeInOutQuart = t => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(raf);
+      splash.classList.add('sp-out');
+      setTimeout(() => { splash.style.display = 'none'; }, 600);
+    }
+    splash.addEventListener('click', finish);
+
+    function play() {
+      const start = performance.now();
+      const maxScale = Math.max(window.innerWidth / 136 * 1.18, window.innerHeight / 86 * 1.18, 8);
+      let glare = false;
+
+      function frame(now) {
+        if (finished) return;
+        const p = Math.min((now - start) / TOTAL, 1);
+
+        // Wallet opens from the right
+        flap.style.transform = p <= 0.18 ? `rotateY(${-easeOutCubic(p / 0.18) * 42}deg)` : 'rotateY(-42deg)';
+
+        // Cash notes fan out and stay
+        if (p >= 0.12) {
+          const t = easeOutCubic(Math.min((p - 0.12) / 0.22, 1));
+          notes.forEach(n => { n.style.opacity = String(t); });
+          notes[0].style.transform = `translate3d(${t * 26}px, ${-t * 20}px, 0) rotate(${-t * 14}deg) scale(${0.85 + t * 0.12})`;
+          notes[1].style.transform = `translate3d(${t * 36}px, ${-t * 10}px, 0) rotate(${-t * 2}deg) scale(${0.85 + t * 0.14})`;
+          notes[2].style.transform = `translate3d(${t * 42}px, ${t * 2}px, 0) rotate(${t * 11}deg) scale(${0.85 + t * 0.15})`;
+        }
+
+        // Card emerges from the wallet
+        if (p >= 0.18 && p < 0.38) {
+          const t = easeOutCubic((p - 0.18) / 0.20);
+          card.style.opacity = '1';
+          card.style.zIndex = t > 0.45 ? '20' : '5';
+          card.style.transform = `translate3d(${t * 52}px, ${-t * 118}px, 0) scale(${0.7 + t * 0.5})`;
+          inner.style.transform = `rotateY(${t * 25}deg) rotateX(${t * 10}deg) rotateZ(${-t * 6}deg)`;
+        } else if (p >= 0.38 && p < 0.65) {
+          // Card flips and comes to the centre
+          const t = easeInOutQuart((p - 0.38) / 0.27);
+          card.style.opacity = '1';
+          card.style.zIndex = '25';
+          if (t > 0.5 && !glare) { glare = true; card.classList.add('shimmer'); }
+          card.style.transform = `translate3d(${52 * (1 - t)}px, ${-118 * (1 - t)}px, 0) scale(${1.2 + t * 0.85})`;
+          inner.style.transform = `rotateY(${25 + t * 335}deg) rotateX(${10 * (1 - t)}deg) rotateZ(${-6 * (1 - t)}deg)`;
+        } else if (p >= 0.65 && p < 0.85) {
+          // Card grows to fill the screen
+          const t = easeInOutQuart((p - 0.65) / 0.20);
+          card.style.opacity = '1';
+          card.style.zIndex = '40';
+          card.style.transform = `translate3d(0px, 0px, 0) scale(${2.05 + t * (maxScale - 2.05)})`;
+          inner.style.transform = 'rotateY(360deg) rotateX(0deg) rotateZ(0deg)';
+        } else if (p >= 0.85) {
+          // Fade out into the app
+          const t = easeOutCubic((p - 0.85) / 0.15);
+          card.style.zIndex = '40';
+          card.style.opacity = String(Math.max(0, 1 - t));
+          card.style.transform = `translate3d(0px, 0px, 0) scale(${maxScale * (1 + t * 0.22)})`;
+          inner.style.transform = 'rotateY(360deg) rotateX(0deg) rotateZ(0deg)';
+        }
+
+        if (p < 1) raf = requestAnimationFrame(frame);
+        else finish();
+      }
+      raf = requestAnimationFrame(frame);
+    }
+
+    setTimeout(play, 250);
+  })();
+</script>
+
 
 <!-- ============ Login / Sign up ============ -->
 <div class="gate" id="authGate">
   <div class="gate-card">
-    <div class="brand"><div class="logo">§</div><span>ANTRU <span style="color:#b9a4ff">WALLET</span></span></div>
+    <div class="gate-brand"><div class="logo">§</div><div><div class="gate-brand-name">ANTRU <span style="color:#b9a4ff">WALLET</span></div><div class="gate-kicker">Your money. Your control.</div></div></div>
     <div id="gateBanner" style="display:none;margin-top:14px"></div>
+    <div class="gate-welcome" id="gateWelcome">Welcome back</div>
+    <div class="gate-subtitle" id="gateSubtitle">Login to continue to your wallet.</div>
 
     <div class="auth-tabs" id="authTabs">
       <button class="tab active" id="tabLogin">Login</button>
@@ -180,6 +486,9 @@
       <input class="field" id="loginPassword" type="password" placeholder="Apna password" autocomplete="current-password" />
       <button class="btn btn-pri" id="loginBtn" style="margin-top:16px">Login</button>
       <div style="text-align:right;margin-top:10px"><button class="link-btn" id="forgotBtn">Forgot password?</button></div>
+      <div class="auth-divider"><span>OR</span></div>
+      <button class="btn btn-google" id="googleLoginBtn" type="button"><span class="google-mark">G</span> Continue with Google</button>
+      <button class="phone-auth" id="phoneLoginOpen" type="button">📱 Continue with Phone Number</button>
     </div>
 
     <div id="formSignup" style="display:none">
@@ -190,6 +499,9 @@
       <label for="signupPassword">Password (kam se kam 6 characters)</label>
       <input class="field" id="signupPassword" type="password" placeholder="Naya password" autocomplete="new-password" />
       <button class="btn btn-pri" id="signupBtn" style="margin-top:16px">Create account</button>
+      <div class="auth-divider"><span>OR</span></div>
+      <button class="btn btn-google" id="googleSignupBtn" type="button"><span class="google-mark">G</span> Sign up with Google</button>
+      <button class="phone-auth" id="phoneSignupOpen" type="button">📱 Sign up with Phone Number</button>
     </div>
 
     <!-- Shown when a signed-in account has no wallet profile yet -->
@@ -202,25 +514,67 @@
       <div style="text-align:center;margin-top:10px"><button class="link-btn" id="nameSignOutBtn">Doosre account se login karein</button></div>
     </div>
 
+    <div id="formPhone" style="display:none;margin-top:14px">
+      <h3 style="margin:0 0 8px">Phone verification</h3>
+      <label for="phoneNumberInput">Mobile number</label>
+      <input class="field" id="phoneNumberInput" type="tel" inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel" />
+      <div id="recaptcha-container" style="margin:12px 0"></div>
+      <button class="btn btn-pri" id="sendPhoneOtpBtn" type="button" style="width:100%">Send OTP</button>
+      <div id="phoneOtpArea" style="display:none;margin-top:12px">
+        <label for="phoneOtpInput">6-digit OTP</label>
+        <input class="field" id="phoneOtpInput" inputmode="numeric" maxlength="6" placeholder="Enter OTP" />
+        <button class="btn btn-pri" id="verifyPhoneOtpBtn" type="button" style="width:100%;margin-top:10px">Verify & continue</button>
+      </div>
+      <button class="link-btn" id="phoneBackBtn" type="button" style="margin-top:12px">← Back to login</button>
+    </div>
+
+    <div id="formDetails" style="display:none;margin-top:14px">
+      <h2 id="detailsFormTitle" style="margin:0 0 5px">Complete your profile</h2>
+      <div id="detailsFormDescription" class="muted" style="font-size:12px;margin-bottom:8px"></div>
+      <div class="account-line" id="detailsAccount"></div>
+      <label for="detailsName">Full name *</label><input class="field" id="detailsName" autocomplete="name" placeholder="Your full name" />
+      <label for="detailsAge">Age *</label><input class="field" id="detailsAge" type="number" min="13" max="100" placeholder="Your age" />
+      <label for="detailsPhone">Mobile number *</label><input class="field" id="detailsPhone" type="tel" placeholder="+91 98765 43210" />
+      <label for="detailsState">State *</label><input class="field" id="detailsState" placeholder="State" />
+      <label for="detailsCity">City *</label><input class="field" id="detailsCity" placeholder="City" />
+      <label for="detailsGender">Gender (optional)</label><select class="field" id="detailsGender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Other</option></select>
+      <div id="customProfileFields"></div>
+      <button class="btn btn-pri" id="saveDetailsBtn" type="button" style="width:100%;margin-top:16px">Save details & continue</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:10px">Your details are used for your wallet profile. Only collect information you are comfortable sharing.</div>
+    </div>
+
     <div id="authMsg" class="notice" style="display:none"></div>
   </div>
 </div>
 
 <!-- ============ Main wallet ============ -->
 <div class="app" id="app" style="display:none">
-  <header class="topbar">
-    <div class="brand"><div class="logo">§</div><span>Antru</span></div>
-    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
-  </header>
-
+  <div class="home-bg" id="homeBg" aria-hidden="true"><div class="sb-text-img" id="homeBgText" hidden><span>scan</span><span>and pay</span></div></div>
   <div id="globalBanner" style="display:none;margin-bottom:12px"></div>
 
-  <section class="card hero">
-    <div class="eyebrow">Available balance</div>
-    <div class="amount"><span id="balance">0</span> §</div>
-    <button class="chip" id="idChip" title="ID copy karein"><span>Antru ID</span><b id="antruIdText">—</b><span>⧉</span></button>
-    <div class="sub" id="greeting"></div>
-  </section>
+  <div class="top-row">
+    <div class="avatar" id="topAvatar">?</div>
+    <div class="search" id="searchBox">
+      <span class="s-ico">⌕</span>
+      <input class="s-input" id="searchInput" type="search" placeholder="Naam ya ID dhoondhein" autocomplete="off" />
+      <div class="search-drop" id="searchDrop"></div>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="greet" id="greeting"></div>
+
+  <button class="scan-banner" id="btnScan" type="button">
+    <span class="sb-text"><span>scan</span><span>and pay</span></span>
+    <span class="sb-sub">QR scan karke turant payment karein</span>
+    <span class="sb-qr" aria-hidden="true">
+      <svg viewBox="0 0 5 5" shape-rendering="crispEdges">
+        <rect x="0" y="0" width="2" height="2" fill="#120d24"/><rect x="3" y="0" width="2" height="1" fill="#120d24"/>
+        <rect x="0" y="3" width="1" height="2" fill="#120d24"/><rect x="2" y="2" width="1" height="1" fill="#120d24"/>
+        <rect x="4" y="3" width="1" height="2" fill="#120d24"/><rect x="2" y="4" width="2" height="1" fill="#120d24"/>
+        <rect x="3" y="2" width="1" height="1" fill="#7c5ce7"/>
+      </svg>
+    </span>
+  </button>
 
   <section id="adsBox" class="card ads" style="display:none">
     <div class="ads-track" id="adsTrack"></div>
@@ -228,17 +582,25 @@
     <span class="ads-tag">AD</span>
   </section>
 
-  <section class="quick">
-    <button class="qa" id="btnAdd"><span class="qi">＋</span>Add coins</button>
-    <button class="qa" id="btnScan"><span class="qi">↗</span>Send</button>
-    <button class="qa" id="btnQR"><span class="qi">▣</span>My QR</button>
-    <button class="qa" id="btnHistory"><span class="qi">↺</span>History</button>
-  </section>
+  <div class="act-row">
+    <button class="round-btn" id="btnQR"><span class="qi">▣</span>Your QR</button>
+    <button class="wide-btn" id="checkBalBtn"><span>◉</span>Check Balance</button>
+    <button class="round-btn" id="btnHistory"><span class="qi">↺</span>History</button>
+  </div>
+  <div class="act-row act-2">
+    <button class="wide-btn sm" id="btnAdd">＋ Recharge</button>
+    <button class="wide-btn sm" id="btnSendQuick">↗ Send</button>
+  </div>
 
-  <section class="card">
-    <div class="section-head"><h2>Recent activity</h2><button class="link-btn" id="seeAll">Sab dekhein</button></div>
-    <div id="transactions"><div class="empty">Abhi koi transaction nahi hai.</div></div>
-  </section>
+  <div class="sec-head"><h2>Recommended</h2><span class="muted" style="font-size:12px">Jinhe aapne pay kiya</span></div>
+  <div class="rec-row" id="recList"><div class="empty" style="padding:14px">Pay karke yahan logon ko dekhein.</div></div>
+
+  <!-- Hidden hooks used by the wallet logic -->
+  <span id="balance" style="display:none">0</span>
+  <span id="antruIdText" style="display:none"></span>
+  <button id="idChip" style="display:none"></button>
+  <button id="seeAll" style="display:none"></button>
+  <div id="transactions" style="display:none"></div>
 
   <div class="footer">Made with love ❤️ for you</div>
 </div>
@@ -295,7 +657,7 @@
     </div>
     <label for="sendTo">Recipient Antru ID</label>
     <input class="field" id="sendTo" placeholder="e.g. ANTRU123456" autocapitalize="characters" />
-    <button class="btn btn-ghost" id="verifyRecipientBtn" type="button" style="margin-top:10px">Verify Antru ID</button>
+    <div id="sendToName" class="muted" style="font-size:13px;margin-top:8px;min-height:18px"></div>
     <div id="recipientPreview" class="notice info" style="display:none"></div>
     <label for="sendAmount">Amount (§)</label>
     <input class="field" id="sendAmount" type="number" min="1" step="1" placeholder="e.g. 50" />
@@ -379,7 +741,9 @@
 <div class="modal" id="aboutModal">
   <div class="dialog">
     <div class="dialog-head"><h2>About</h2><button class="x" data-close="aboutModal">✕</button></div>
-    <div id="aboutDynamic"><div class="brand" style="margin-top:12px"><div class="logo">§</div><span>ANTRU <span style="color:#b9a4ff">WALLET</span></span></div><p class="muted" style="font-size:13px">Antru Wallet se apne doston aur community ke saath coins ka lena-dena aasan hai. Version 1.0</p><p class="muted" style="font-size:13px">Ye app <b style="color:var(--text)">Prince Jha</b> ne banaya hai.</p></div>
+    <div class="brand" style="margin-top:12px"><div class="logo">§</div><span>ANTRU <span style="color:#b9a4ff">WALLET</span></span></div>
+    <p class="muted" style="font-size:13px">Antru Wallet se apne doston aur community ke saath coins ka lena-dena aasan hai. Version 1.0</p>
+    <p class="muted" style="font-size:13px">Ye app <b style="color:var(--text)">Prince Jha</b> ne banaya hai.</p>
     <a class="ig-btn" href="https://www.instagram.com/princejha01" target="_blank" rel="noopener noreferrer">
       <span class="ig-ico">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
@@ -402,6 +766,21 @@
   </div>
 </div>
 
+<!-- ============ Check Balance (bottom sheet) ============ -->
+<div class="modal" id="balanceModal">
+  <div class="dialog sheet-bottom">
+    <div class="dialog-head"><h2>Check Balance</h2><button class="x" data-close="balanceModal">✕</button></div>
+    <div class="bal-row">
+      <div class="bal-ico">§</div>
+      <div class="bal-info">
+        <div class="bal-title">Wallet balance</div>
+        <button class="bal-add" id="balAddBtn">+ Add Money</button>
+      </div>
+      <div class="bal-amt"><span id="balSheetAmt">0</span> §</div>
+    </div>
+  </div>
+</div>
+
 <div class="toasts" id="toasts"></div>
 
 <script type="module">
@@ -410,12 +789,11 @@
   import {
     getAuth, setPersistence, browserLocalPersistence, onAuthStateChanged,
     createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut,
-    updatePassword, reauthenticateWithCredential, EmailAuthProvider
+    updatePassword, reauthenticateWithCredential, EmailAuthProvider,
+    GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+    RecaptchaVerifier, signInWithPhoneNumber
   } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-  import {
-    getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, onSnapshot,
-    writeBatch, serverTimestamp, increment, runTransaction
-  } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, onSnapshot, writeBatch, serverTimestamp, increment, getDocs, limit, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
   const firebaseConfig = {
     apiKey: "AIzaSyC2wgnRyUnCG7Xi0Jgd4iKn1fGdMVOyI6Q",
@@ -434,7 +812,7 @@
   isSupported().then(ok => { if (ok) getAnalytics(app); }).catch(() => {});
   const auth = getAuth(app);
   const db = getFirestore(app);
-  setPersistence(auth, browserLocalPersistence).catch(() => {});
+  await setPersistence(auth, browserLocalPersistence).catch(() => {});
 
   // ---------- Helpers ----------
   const $ = id => document.getElementById(id);
@@ -482,9 +860,13 @@
     $("formLogin").style.display = which === "login" ? "block" : "none";
     $("formSignup").style.display = which === "signup" ? "block" : "none";
     $("formName").style.display = which === "name" ? "block" : "none";
-    $("authTabs").style.display = which === "name" ? "none" : "flex";
+    $("formPhone").style.display = which === "phone" ? "block" : "none";
+    $("formDetails").style.display = which === "details" ? "block" : "none";
+    $("authTabs").style.display = ["name","phone","details"].includes(which) ? "none" : "flex";
     $("tabLogin").classList.toggle("active", which === "login");
     $("tabSignup").classList.toggle("active", which === "signup");
+    if ($("gateWelcome")) $("gateWelcome").textContent = which === "login" ? "Welcome back" : "Create your wallet";
+    if ($("gateSubtitle")) $("gateSubtitle").textContent = which === "login" ? "Login to continue to your wallet." : "A few details and your Antru Wallet is ready.";
   }
   $("tabLogin").onclick = () => { showMsg(""); showAuthForm("login"); };
   $("tabSignup").onclick = () => { showMsg(""); showAuthForm("signup"); };
@@ -528,6 +910,56 @@
     finally { setBusy("loginBtn", false, "Login"); }
   });
 
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: "select_account" });
+  async function googleSignIn(buttonId) {
+    const b = $(buttonId); b.disabled = true; showMsg("");
+    try {
+      // Embedded Android WebViews commonly block popup OAuth; use redirect there.
+      const embedded = /;\s*wv\)|FreeWebToApk|WebView/i.test(navigator.userAgent);
+      if (embedded) await signInWithRedirect(auth, googleProvider);
+      else await withTimeout(signInWithPopup(auth, googleProvider), 30000);
+    } catch (e) {
+      if (e?.code === "auth/operation-not-allowed") showMsg("Firebase Console → Authentication → Sign-in method mein Google enable karein.");
+      else if (e?.code === "auth/unauthorized-domain") showMsg("Firebase Authentication → Authorized domains mein website ka domain add karein.");
+      else showMsg(friendlyError(e));
+    } finally { b.disabled = false; }
+  }
+  getRedirectResult(auth).catch(e => showMsg(friendlyError(e)));
+  $("googleLoginBtn").addEventListener("click", () => googleSignIn("googleLoginBtn"));
+  $("googleSignupBtn").addEventListener("click", () => googleSignIn("googleSignupBtn"));
+
+  // ---------- Phone OTP sign-in ----------
+  let phoneVerifier = null, phoneConfirmation = null;
+  function openPhoneAuth(){
+    showMsg(""); showAuthForm("phone");
+    if(!phoneVerifier){
+      phoneVerifier = new RecaptchaVerifier(auth, "recaptcha-container", { size:"normal", callback:()=>{} });
+      phoneVerifier.render().catch(e=>showMsg(friendlyError(e)));
+    }
+  }
+  $("phoneLoginOpen").onclick = openPhoneAuth;
+  $("phoneSignupOpen").onclick = openPhoneAuth;
+  $("phoneBackBtn").onclick = ()=>{ showAuthForm("login"); showMsg(""); };
+  $("sendPhoneOtpBtn").onclick = async ()=>{
+    const raw=$("phoneNumberInput").value.trim();
+    const phone=raw.startsWith("+")?raw:"+91"+raw.replace(/\D/g,"");
+    if(!/^\+[1-9]\d{7,14}$/.test(phone)) return showMsg("Country code ke saath valid mobile number daalein.");
+    try{
+      $("sendPhoneOtpBtn").disabled=true;
+      phoneConfirmation=await withTimeout(signInWithPhoneNumber(auth,phone,phoneVerifier),45000);
+      $("phoneOtpArea").style.display="block"; showMsg("OTP bhej diya gaya hai. SMS check karein.");
+    }catch(e){ showMsg(e?.code==="auth/operation-not-allowed"?"Firebase Console mein Phone sign-in enable karein.":friendlyError(e)); phoneVerifier?.clear(); phoneVerifier=null; }
+    finally{$("sendPhoneOtpBtn").disabled=false;}
+  };
+  $("verifyPhoneOtpBtn").onclick=async()=>{
+    const otp=$("phoneOtpInput").value.trim();
+    if(!/^\d{6}$/.test(otp))return showMsg("6 digit OTP daalein.");
+    try{ $("verifyPhoneOtpBtn").disabled=true; await withTimeout(phoneConfirmation.confirm(otp),45000); }
+    catch(e){showMsg(friendlyError(e));}
+    finally{$("verifyPhoneOtpBtn").disabled=false;}
+  };
+
   $("forgotBtn").addEventListener("click", async () => {
     const email = $("loginEmail").value.trim();
     if (!isEmail(email)) return showMsg("Pehle upar email daalein, phir 'Forgot password?' dabayein.");
@@ -538,15 +970,19 @@
   });
 
   // ---------- Profile creation (antruIds + users written together) ----------
-  const randomAntruId = () => "ANTRU" + Math.floor(100000 + Math.random() * 900000);
+  const randomAntruId = () => {
+    const bytes = new Uint32Array(1);
+    crypto.getRandomValues(bytes);
+    return "ANTRU" + String(100000 + (bytes[0] % 900000));
+  };
   let creatingProfile = false;
 
   async function createProfile(u, name) {
     for (let i = 0; i < 8; i++) {
       const antruId = randomAntruId();
       const batch = writeBatch(db);
-      batch.set(doc(db, "antruIds", antruId), { uid: u.uid, name, status: "active" });
-      batch.set(doc(db, "users", u.uid), { antruId, name, email: u.email, balance: 0, status: "active", createdAt: serverTimestamp() });
+      batch.set(doc(db, "antruIds", antruId), { uid: u.uid, name, nameLower: name.toLowerCase(), status: "active" });
+      batch.set(doc(db, "users", u.uid), { antruId, name, nameLower: name.toLowerCase(), email: u.email || "", phone: u.phoneNumber || "", balance: 0, status: "active", createdAt: serverTimestamp() });
       try { await withTimeout(batch.commit()); return; }
       catch (e) {
         if (e.code !== "permission-denied") throw e;
@@ -575,7 +1011,7 @@
       accountCreated = true;
       await createProfile(cred.user, name);
       creatingProfile = false;
-      await enterWallet();
+      await showDetailsForm(cred.user, (await getDoc(doc(db,"users",cred.user.uid))).data() || {});
     } catch (e) {
       creatingProfile = false;
       if (accountCreated && auth.currentUser) {
@@ -589,6 +1025,7 @@
 
   // ---------- Name step (account exists without profile) ----------
   $("saveNameBtn").addEventListener("click", async () => {
+    if (appSettings.signupsEnabled === false) return showMsg("Naye accounts abhi band hain. Baad mein try karein.");
     const name = $("userName").value.trim();
     if (!name) return showMsg("Naam likhna zaroori hai.");
     if (!auth.currentUser) return showMsg("Pehle login karein.");
@@ -598,41 +1035,87 @@
     try {
       await createProfile(auth.currentUser, name);
       creatingProfile = false;
-      await enterWallet();
+      await showDetailsForm(auth.currentUser, (await getDoc(doc(db,"users",auth.currentUser.uid))).data() || {});
     } catch (e) { creatingProfile = false; showMsg(friendlyError(e)); }
     finally { setBusy("saveNameBtn", false, "Continue"); }
   });
   $("nameSignOutBtn").addEventListener("click", () => signOut(auth));
 
   // ---------- Session gate ----------
+  let authFlowSeq = 0;
   onAuthStateChanged(auth, async u => {
-    user = u;
-    unsubs.forEach(f => f()); unsubs = [];
-    if (!u) {
-      profile = null;
-      $("app").style.display = "none";
-      $("authGate").classList.remove("hide");
-      $("loginPassword").value = ""; $("signupPassword").value = "";
-      showAuthForm("login"); showMsg("");
-      closeDrawer();
-      return;
-    }
-    if (creatingProfile) return;
-    $("authGate").classList.remove("hide");
-    try {
-      const snap = await withTimeout(getDoc(doc(db, "users", u.uid)));
-      if (!snap.exists()) {
-        $("nameEmail").textContent = "Logged in as: " + (u.email || "");
-        showAuthForm("name");
-        return;
+    const seq=++authFlowSeq; user=u;
+    unsubs.forEach(f=>f()); unsubs=[];
+    if(!u){ profile=null; $("app").style.display="none"; $("authGate").classList.remove("hide");
+      $("loginPassword").value=""; $("signupPassword").value=""; showAuthForm("login"); showMsg(""); closeDrawer(); return; }
+    if(creatingProfile) return;
+    $("authGate").classList.remove("hide"); $("app").style.display="none";
+    try{
+      const snap=await withTimeout(getDoc(doc(db,"users",u.uid)));
+      if(seq!==authFlowSeq)return;
+      if(!snap.exists()){
+        if(appSettings.signupsEnabled===false){showAuthForm("login");showMsg("Naye wallet accounts abhi band hain. Admin se signups enable karwayein.");await signOut(auth);return;}
+        if(u.displayName){ $("detailsName").value=u.displayName; }
+        await showDetailsForm(u,{}); return;
       }
-      profile = snap.data();
+      profile=snap.data();
+      await loadCustomFormSchema();
+      const missing=!profile.age || !profile.phone || !profile.state || !profile.city;
+      const customDue=!!(activeCustomSchema.published && activeCustomSchema.fields?.length && profile.customProfileFormVersion!==activeCustomSchema.updatedAt);
+      if(missing || customDue){ await showDetailsForm(u,profile); return; }
+      if(seq!==authFlowSeq)return;
       await enterWallet();
-    } catch (e) {
-      showAuthForm("login");
-      showMsg(friendlyError(e));
-    }
+    }catch(e){ if(seq===authFlowSeq){showAuthForm("login");showMsg(friendlyError(e));} }
   });
+
+  let activeCustomSchema={fields:[]};
+  async function loadCustomFormSchema(){
+    try{const s=await getDoc(doc(db,"appConfig","profileForm"));activeCustomSchema=s.exists()?s.data():{fields:[],published:false};}
+    catch(e){activeCustomSchema={fields:[],published:false};}
+  }
+  async function showDetailsForm(u, data={}){
+    await loadCustomFormSchema();
+    $("detailsFormTitle").textContent=activeCustomSchema.published?(activeCustomSchema.title||"Complete your profile"):"Complete your profile";
+    $("detailsFormDescription").textContent=activeCustomSchema.published?(activeCustomSchema.description||""):"Please complete the required details to continue.";
+    $("detailsAccount").textContent=u.email||u.phoneNumber||"Signed in";
+    $("detailsName").value=data.name||u.displayName||"";
+    $("detailsAge").value=data.age||"";
+    $("detailsPhone").value=data.phone||u.phoneNumber||"";
+    $("detailsState").value=data.state||""; $("detailsCity").value=data.city||"";
+    $("detailsGender").value=data.gender||"";
+    const wrap=$("customProfileFields"); wrap.innerHTML="";
+    if(activeCustomSchema.published && Array.isArray(activeCustomSchema.fields)){
+      const vals=data.customProfileFields||{};
+      activeCustomSchema.fields.forEach((f,i)=>{
+        const id="customField"+i, label=document.createElement("label"); label.htmlFor=id; label.textContent=(f.label||f.key)+(f.required?" *":"");
+        label.style.cssText="display:block;margin:13px 0 7px;color:var(--muted);font-size:12px";
+        let el;
+        if(f.type==="select") {el=document.createElement("select");el.className="field";(f.options||[]).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;el.append(o);});}
+        else {el=document.createElement("input");el.className="field";el.type=["text","number","date"].includes(f.type)?f.type:"text";el.placeholder=f.placeholder||f.label||"";}
+        el.id=id;el.dataset.customKey=f.key;el.required=!!f.required;el.value=vals[f.key]||"";wrap.append(label,el);
+      });
+    }
+    showAuthForm("details"); showMsg("");
+  }
+  $("saveDetailsBtn").onclick=async()=>{
+    if(!user)return showMsg("Session expire ho gaya. Dobara login karein.");
+    const name=$("detailsName").value.trim(),age=Number($("detailsAge").value),phone=$("detailsPhone").value.trim(),state=$("detailsState").value.trim(),city=$("detailsCity").value.trim();
+    if(!name||!Number.isInteger(age)||age<13||age>100||!phone||!state||!city)return showMsg("Name, valid age, mobile number, state aur city bharna zaroori hai.");
+    const custom={};
+    for(const el of $("customProfileFields").querySelectorAll("[data-custom-key]")){if(el.required&&!el.value.trim())return showMsg("Required field: "+el.previousElementSibling?.textContent);custom[el.dataset.customKey]=el.value.trim();}
+    try{
+      $("saveDetailsBtn").disabled=true;
+      const ref=doc(db,"users",user.uid), snap=await getDoc(ref);
+      const update={name,nameLower:name.toLowerCase(),age,phone,state,city,gender:$("detailsGender").value,customProfileFields:custom,customProfileFormVersion:activeCustomSchema.published?activeCustomSchema.updatedAt:null,profileCompleted:true};
+      if(snap.exists()) await updateDoc(ref,update);
+      else await createProfile(user,name).then(()=>updateDoc(ref,update));
+      const fresh=await getDoc(ref);profile=fresh.data();
+      // Keep the directory name current for exact-ID and name search.
+      if(profile.antruId) await updateDoc(doc(db,"antruIds",profile.antruId),{name,nameLower:name.toLowerCase()}).catch(()=>{});
+      await enterWallet();
+    }catch(e){showMsg(friendlyError(e));}
+    finally{$("saveDetailsBtn").disabled=false;}
+  };
 
   // ---------- Wallet ----------
   let user = null, profile = null, unsubs = [];
@@ -649,17 +1132,28 @@
       profile = s.data();
       myProfileStatus = profile.status || "active";
       $("balance").textContent = fmt(profile.balance);
+      $("balSheetAmt").textContent = fmt(profile.balance);
       $("antruIdText").textContent = profile.antruId;
       $("greeting").textContent = "Hi, " + profile.name;
       $("dName").textContent = profile.name;
       $("dId").textContent = profile.antruId;
       $("dAvatar").textContent = initials(profile.name);
+      $("topAvatar").textContent = initials(profile.name);
       renderBanner();
     }, () => {}));
 
+    // Admin-published forms appear live without requiring users to sign out.
+    unsubs.push(onSnapshot(doc(db,"appConfig","profileForm"), async snap=>{
+      if(!snap.exists()) return;
+      activeCustomSchema=snap.data();
+      if(activeCustomSchema.published && Array.isArray(activeCustomSchema.fields) && activeCustomSchema.fields.length && profile?.customProfileFormVersion!==activeCustomSchema.updatedAt){
+        await showDetailsForm(user,profile||{});
+      }
+    },()=>{}));
+
     unsubs.push(onSnapshot(query(collection(db, "transactions"), where("uid", "==", user.uid)), s => {
       txs = s.docs.map(d => d.data()).sort(newestFirst);
-      renderRecent();
+      renderRecent(); refreshRecommended();
       if ($("historyModal").classList.contains("show")) renderHistory();
     }, () => {}));
   }
@@ -719,85 +1213,200 @@
     if (appSettings.payeeName) CONFIG.payeeName = appSettings.payeeName;
     renderBanner();
   }
-  function renderAbout(c) {
-    const a=c?.about||{}, title=a.title??c?.aboutTitle, subtitle=a.subtitle??c?.aboutSubtitle, body=a.text??c?.aboutText;
-    const image=a.imageUrl??c?.aboutImageUrl, buttonText=a.buttonText??c?.aboutButtonText, buttonUrl=a.buttonUrl??c?.aboutButtonUrl, sections=a.sections??c?.aboutSections??[];
-    const validUrl=v=>/^https?:\/\//i.test(String(v||""));
-    let html=`<div class="brand" style="margin-top:12px"><div class="logo">§</div><span>ANTRU <span style="color:#b9a4ff">WALLET</span></span></div>`;
-    if(image&&validUrl(image))html+=`<img src="${esc(image)}" alt="About Antru" style="width:100%;max-height:190px;object-fit:cover;border-radius:16px;margin-top:14px">`;
-    if(title)html+=`<h3 style="margin:16px 0 5px">${esc(title)}</h3>`;
-    if(subtitle)html+=`<p class="muted" style="font-size:13px">${esc(subtitle)}</p>`;
-    if(body)html+=`<p class="muted" style="font-size:13px;white-space:pre-wrap">${esc(body)}</p>`;
-    if(Array.isArray(sections))sections.forEach(x=>{if(x.title)html+=`<h3 style="margin:15px 0 5px">${esc(x.title)}</h3>`;if(x.text||x.description)html+=`<p class="muted" style="font-size:13px;white-space:pre-wrap">${esc(x.text||x.description)}</p>`;if(x.linkLabel&&validUrl(x.linkUrl))html+=`<a class="btn btn-ghost" style="margin-top:8px;text-decoration:none" href="${esc(x.linkUrl)}" target="_blank" rel="noopener noreferrer">${esc(x.linkLabel)}</a>`;});
-    if(buttonText&&validUrl(buttonUrl))html+=`<a class="btn btn-pri" style="margin-top:12px;text-decoration:none" href="${esc(buttonUrl)}" target="_blank" rel="noopener noreferrer">${esc(buttonText)}</a>`;
-    if(!title&&!subtitle&&!body&&!image&&!sections.length)html+=`<p class="muted" style="font-size:13px">Antru Wallet se apne doston aur community ke saath coins ka lena-dena aasan hai. Version 1.0</p>`;
-    html+=`<p class="muted" style="font-size:12px;margin-top:18px">Made with love ❤️ for you</p>`; $("aboutDynamic").innerHTML=html;
-  }
-  onSnapshot(doc(db, "appConfig", "main"), s => { const c=s.exists()?s.data():{}; applyConfig(c); renderAbout(c); }, () => {});
+  onSnapshot(doc(db, "appConfig", "main"), s => applyConfig(s.exists() ? s.data() : {}), () => {});
 
-  // ---------- Ads: image + YouTube, manual swipe + automatic slide ----------
-  let adsList = [], adIndex = 0, adTimer = null, adStartX = 0, adDragging = false;
+  // ---------- Ads (managed from the admin app) ----------
+  let adsList = [];
+  const adsAuto = () => appSettings.adsAuto !== false;
+  const safeLink = l => !!l && /^https?:\/\//i.test(l);
   function isLiveAd(a) {
     const now = Date.now();
-    const video = a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId || !!a.embedUrl;
-    if (a.active === false || (!video && !a.imageUrl)) return false;
+    const isVideo = a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId;
+    if (a.active === false || (!isVideo && !a.imageUrl)) return false;
+    if (isVideo && !/^[A-Za-z0-9_-]{11}$/.test(String(a.youtubeVideoId || ""))) return false;
     if (a.startAt && a.startAt > now) return false;
     if (a.endAt && a.endAt < now) return false;
     return true;
   }
-  const safeLink = l => !!l && /^https?:\/\//i.test(l);
-  function videoId(a) {
-    if (/^[A-Za-z0-9_-]{11}$/.test(a.youtubeVideoId || "")) return a.youtubeVideoId;
-    const m = String(a.youtubeUrl || a.embedUrl || "").match(/(?:embed\/|youtu\.be\/|v=|shorts\/|live\/)([A-Za-z0-9_-]{11})/);
-    return m ? m[1] : "";
-  }
   function trackClick(id) { updateDoc(doc(db, "ads", id), { clicks: increment(1) }).catch(() => {}); }
-  function showAd(i) {
-    if (!adsList.length) return;
-    adIndex = (i + adsList.length) % adsList.length;
-    $("adsTrack").style.transform = `translateX(-${adIndex * 100}%)`;
-    document.querySelectorAll("#adsDots span").forEach((d,n) => { d.style.background = n === adIndex ? "#fff" : "#ffffff55"; });
-    document.querySelectorAll("#adsTrack iframe[data-src]").forEach((frame,n) => {
-      if(n===adIndex){if(!frame.getAttribute("src"))frame.setAttribute("src",frame.dataset.src);}
-      else if(frame.getAttribute("src"))frame.removeAttribute("src");
+
+  // Reusable slider: auto-slides (if admin enables it), swipe/drag, and dots
+  function makeCarousel(cfg) {
+    const { box, track, dots, on = "#ffffff", off = "#ffffff55", interval = 5000 } = cfg;
+    const st = { i: 0, n: 0, timer: null, pause: null, swiped: false, sx: null, sy: null };
+    const show = i => {
+      st.i = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.querySelectorAll("span").forEach((d, k) => { d.style.background = k === i ? on : off; });
+    };
+    const stop = () => { clearInterval(st.timer); st.timer = null; };
+    const start = () => {
+      stop();
+      if (st.n > 1 && adsAuto()) st.timer = setInterval(() => show((st.i + 1) % st.n), interval);
+    };
+    const pauseFor = ms => { stop(); clearTimeout(st.pause); st.pause = setTimeout(start, ms); };
+    const next = () => { if (st.n > 1) { show((st.i + 1) % st.n); pauseFor(7000); } };
+    const prev = () => { if (st.n > 1) { show((st.i - 1 + st.n) % st.n); pauseFor(7000); } };
+
+    dots.addEventListener("click", e => {
+      const d = e.target.closest("[data-dot]"); if (!d) return;
+      show(Number(d.dataset.dot)); pauseFor(7000);
     });
+
+    const begin = (x, y) => { st.sx = x; st.sy = y; stop(); };
+    const finish = (x, y) => {
+      if (st.sx === null) return;
+      const dx = x - st.sx, dy = y - st.sy;
+      st.sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        st.swiped = true;
+        dx < 0 ? next() : prev();
+        setTimeout(() => { st.swiped = false; }, 0);
+      } else { start(); }
+    };
+    box.addEventListener("touchstart", e => begin(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    box.addEventListener("touchend", e => finish(e.changedTouches[0].clientX, e.changedTouches[0].clientY));
+    box.addEventListener("mousedown", e => begin(e.clientX, e.clientY));
+    box.addEventListener("mouseup", e => finish(e.clientX, e.clientY));
+    box.addEventListener("click", e => { if (st.swiped) { e.preventDefault(); e.stopPropagation(); } }, true);
+
+    return {
+      render(html, n) {
+        st.n = n;
+        track.innerHTML = html;
+        dots.innerHTML = n > 1 ? Array.from({ length: n }, (_, k) => `<span data-dot="${k}"></span>`).join("") : "";
+        if (st.i >= n) st.i = 0;
+        show(st.i);
+        start();
+      },
+      stop
+    };
   }
-  function startAdTimer() { clearInterval(adTimer); if (adsList.length > 1) adTimer = setInterval(() => showAd(adIndex + 1), 6000); }
+
+  const homeAds = makeCarousel({ box: $("adsBox"), track: $("adsTrack"), dots: $("adsDots"), interval: 5000 });
+  const successAds = makeCarousel({ box: $("ssAds"), track: $("ssTrack"), dots: $("ssDots"), on: "#14532d", off: "#14532d33", interval: 4500 });
+
+  [$("adsTrack"), $("ssTrack")].forEach(t => t.addEventListener("click", e => {
+    const a = e.target.closest("a[data-ad-id]"); if (a) trackClick(a.dataset.adId);
+  }));
+
+  function adSlideHtml(a) {
+    const isVideo = a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId;
+    if (isVideo) {
+      const videoId = String(a.youtubeVideoId || "");
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoId)) return "";
+      const src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&iv_load_policy=3`;
+      return `<div class="ads-slide"><div class="ads-video-shell"><iframe class="ads-video" src="${src}" title="${esc(a.title || "Sponsored video")}" loading="lazy" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="video-mute" type="button" data-video-mute aria-label="Unmute video" aria-pressed="false"><span class="mute-icon">🔇</span><span>Unmute</span></button></div></div>`;
+    }
+    const img = `<img src="${esc(a.imageUrl)}" alt="${esc(a.title || "Ad")}">`;
+    return `<div class="ads-slide">${safeLink(a.link)
+      ? `<a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-ad-id="${esc(a.id)}" style="display:block">${img}</a>`
+      : img}</div>`;
+  }
+
   function renderAds() {
-    clearInterval(adTimer);
-    if (!adsList.length) { $("adsBox").style.display = "none"; return; }
+    if (!adsList.length) { $("adsBox").style.display = "none"; homeAds.stop(); return; }
     $("adsBox").style.display = "block";
-    $("adsTrack").innerHTML = adsList.map(a => {
-      const video = a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId || !!a.embedUrl;
-      let media;
-      if (video) {
-        const id = videoId(a);
-        media = id ? `<iframe data-src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&playsinline=1&rel=0&controls=1" title="${esc(a.title || "YouTube ad")}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>` : `<div class="empty">YouTube URL invalid hai.</div>`;
-      } else media = `<img src="${esc(a.imageUrl)}" alt="${esc(a.title || "Ad")}" loading="lazy">`;
-      const content = `<div class="ads-slide">${media}</div>`;
-      return safeLink(a.link) && !video ? `<div class="ads-slide"><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-ad-id="${esc(a.id)}"><img src="${esc(a.imageUrl)}" alt="${esc(a.title || "Ad")}" loading="lazy"></a></div>` : content;
-    }).join("");
-    $("adsDots").innerHTML = adsList.length > 1 ? adsList.map((_,i) => `<span data-dot="${i}"></span>`).join("") : "";
-    if (adIndex >= adsList.length) adIndex = 0;
-    showAd(adIndex); startAdTimer();
+    homeAds.render(adsList.map(adSlideHtml).join(""), adsList.length);
   }
-  $("adsTrack").addEventListener("click", e => { const l=e.target.closest("a[data-ad-id]"); if(l) trackClick(l.dataset.adId); });
-  $("adsDots").addEventListener("click", e => { const d=e.target.closest("[data-dot]"); if(d){showAd(Number(d.dataset.dot));startAdTimer();} });
-  $("adsBox").addEventListener("pointerdown", e => { adDragging=true; adStartX=e.clientX; });
-  $("adsBox").addEventListener("pointerup", e => { if(!adDragging)return; adDragging=false; const dx=e.clientX-adStartX; if(Math.abs(dx)>45 && adsList.length>1){showAd(adIndex+(dx<0?1:-1));startAdTimer();} });
-  $("adsBox").addEventListener("pointercancel", () => { adDragging=false; });
+
+  // ---------- Scan & pay visuals (images + text position set from admin) ----------
+  let scanSq = {}, scanBg = {};
+  // pos is "top-left", "middle-center", "bottom-right" etc.
+  function placeLabel(el, pos) {
+    const [vy, hx] = String(pos || "top-left").split("-");
+    const s = el.style;
+    s.position = "absolute"; s.top = "auto"; s.bottom = "auto"; s.left = "auto"; s.right = "auto";
+    s.margin = "0"; s.padding = "18px"; s.boxSizing = "border-box";
+    if (vy === "top") s.top = "0"; else if (vy === "bottom") s.bottom = "0"; else s.top = "50%";
+    if (hx === "left") s.left = "0"; else if (hx === "right") s.right = "0"; else s.left = "50%";
+    s.transform = `translate(${hx === "center" ? -50 : 0}%, ${vy === "middle" ? -50 : 0}%)`;
+    s.textAlign = hx === "left" ? "left" : hx === "right" ? "right" : "center";
+    s.alignItems = hx === "left" ? "flex-start" : hx === "right" ? "flex-end" : "center";
+  }
+  function applyScanVisuals() {
+    const b = $("btnScan"), t = b.querySelector(".sb-text");
+    if (scanSq.image) {
+      b.classList.add("has-img");
+      b.style.backgroundImage = `url("${scanSq.image}")`;
+    } else {
+      b.classList.remove("has-img"); b.style.backgroundImage = ""; t.removeAttribute("style");
+    }
+    const hb = $("homeBg"), ht = $("homeBgText");
+    if (scanBg.image) {
+      hb.style.backgroundImage = `url("${scanBg.image}")`;
+      hb.classList.add("on");
+      ht.hidden = true;   // text is already baked into the admin image
+    } else {
+      hb.classList.remove("on"); hb.style.backgroundImage = ""; ht.hidden = true;
+    }
+  }
+  onSnapshot(doc(db, "appConfig", "scanSq"), s => { scanSq = s.exists() ? s.data() : {}; applyScanVisuals(); }, () => {});
+  onSnapshot(doc(db, "appConfig", "scanBg"), s => { scanBg = s.exists() ? s.data() : {}; applyScanVisuals(); }, () => {});
+
+  // ---------- Payment success screen (with ads) ----------
+  let lastPay = null;
+  function showPaymentSuccess(toId, amount) {
+    const now = new Date();
+    lastPay = { toId, amount, at: now };
+    $("ssDate").textContent = now.toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+    $("ssAmt").textContent = fmt(amount) + " §";
+    $("ssId").textContent = toId;
+    $("ssName").textContent = "Antru user";
+    $("ssAvatar").textContent = "§";
+    const showAds = appSettings.successAds !== false && adsList.length > 0;
+    $("ssAds").style.display = showAds ? "block" : "none";
+    if (showAds) successAds.render(adsList.map(adSlideHtml).join(""), adsList.length); else successAds.stop();
+    $("successScreen").classList.add("show");
+    getDoc(doc(db, "antruIds", toId)).then(s => {
+      if (lastPay && lastPay.toId === toId && s.exists()) {
+        $("ssName").textContent = s.data().name;
+        $("ssAvatar").textContent = initials(s.data().name);
+      }
+    }).catch(() => {});
+  }
+  function closeSuccess() { $("successScreen").classList.remove("show"); successAds.stop(); }
+  $("ssDone").onclick = closeSuccess;
+  $("ssDetails").onclick = () => { closeSuccess(); renderHistory(); openModal("historyModal"); };
+  $("ssShare").onclick = () => {
+    if (!lastPay) return;
+    shareNow(`Antru Wallet: ${fmt(lastPay.amount)} § ${lastPay.toId} ko bheja gaya.\nDate: ${$("ssDate").textContent}`);
+  };
+
   function renderOffers() {
     $("offersList").innerHTML = adsList.length ? adsList.map(a => {
-      const video=a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId || !!a.embedUrl, id=videoId(a);
-      const media=video && id ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?playsinline=1&rel=0" title="${esc(a.title||"Offer")}" loading="lazy" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0"></iframe>` : (!video ? `<img src="${esc(a.imageUrl)}" alt="${esc(a.title||"Offer")}">` : "");
-      const inner=`${media}<div>${esc(a.title||"Offer")}</div>`;
-      return safeLink(a.link) && !video ? `<a class="offer" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-ad-id="${esc(a.id)}">${inner}</a>` : `<div class="offer">${inner}</div>`;
+      const isVideo = a.adType === "youtube" || a.type === "youtube" || !!a.youtubeVideoId;
+      const media = isVideo
+        ? `<div class="ads-video-shell"><iframe class="offer-video" src="https://www.youtube-nocookie.com/embed/${esc(a.youtubeVideoId)}?autoplay=1&mute=1&controls=0&disablekb=1&fs=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1&iv_load_policy=3" title="${esc(a.title || "Sponsored video")}" loading="lazy" tabindex="-1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe><button class="video-mute" type="button" data-video-mute aria-label="Unmute video" aria-pressed="false"><span class="mute-icon">🔇</span><span>Unmute</span></button></div>`
+        : `<img src="${esc(a.imageUrl)}" alt="${esc(a.title || "Offer")}">`;
+      const inner = `${media}<div>${esc(a.title || "Offer")}</div>`;
+      return !isVideo && safeLink(a.link)
+        ? `<a class="offer" href="${esc(a.link)}" target="_blank" rel="noopener noreferrer" data-ad-id="${esc(a.id)}">${inner}</a>`
+        : `<div class="offer">${inner}</div>`;
     }).join("") : '<div class="empty">Abhi koi offer nahi hai.</div>';
   }
-  $("offersList").addEventListener("click", e => { const l=e.target.closest("a[data-ad-id]"); if(l) trackClick(l.dataset.adId); });
+  document.addEventListener("click", e => {
+    const button = e.target.closest("[data-video-mute]");
+    if (!button) return;
+    const frame = button.closest(".ads-video-shell")?.querySelector("iframe");
+    if (!frame?.contentWindow) return;
+    const unmuting = button.getAttribute("aria-pressed") !== "true";
+    const command = unmuting ? "unMute" : "mute";
+    frame.contentWindow.postMessage(JSON.stringify({ event: "command", func: command, args: [] }), "*");
+    button.setAttribute("aria-pressed", String(unmuting));
+    button.setAttribute("aria-label", unmuting ? "Mute video" : "Unmute video");
+    button.innerHTML = unmuting ? '<span class="mute-icon">🔊</span><span>Mute</span>' : '<span class="mute-icon">🔇</span><span>Unmute</span>';
+  });
+
+  $("offersList").addEventListener("click", e => {
+    const a = e.target.closest("a[data-ad-id]"); if (a) trackClick(a.dataset.adId);
+  });
+
   onSnapshot(collection(db, "ads"), s => {
-    adsList=s.docs.map(d=>({id:d.id,...d.data()})).filter(isLiveAd).sort((a,b)=>(a.order||0)-(b.order||0));
-    renderAds(); if($("offersModal").classList.contains("show")) renderOffers();
+    adsList = s.docs.map(d => ({ id: d.id, ...d.data() })).filter(isLiveAd)
+      .sort((a, b) => (a.order || 0) - (b.order || 0));
+    renderAds();
+    if ($("offersModal").classList.contains("show")) renderOffers();
   }, () => {});
 
   // ---------- Recharge ----------
@@ -875,31 +1484,43 @@
     const m = /^ANTRU_USER:(ANTRU\d+)$/i.exec(String(text).trim());
     if (!m) return toast("Ye Antru QR nahi hai.", "err");
     $("sendTo").value = m[1].toUpperCase();
+    lookupRecipient();
     toast("ID mil gaya: " + m[1].toUpperCase());
-    verifyRecipient();
   }
 
   $("scanStartBtn").addEventListener("click", startScan);
+
+  // Show the receiver's name under the Antru ID field
+  let recipSeq = 0;
+  async function lookupRecipient() {
+    const seq = ++recipSeq;
+    const box = $("sendToName");
+    const id = $("sendTo").value.trim().toUpperCase();
+    if (!/^ANTRU\d{6}$/.test(id)) { box.textContent = ""; return; }
+    box.textContent = "Dhoond rahe hain…";
+    try {
+      const s = await getDoc(doc(db, "antruIds", id));
+      if (seq !== recipSeq) return;
+      box.textContent = s.exists() ? "Receiver: " + s.data().name : "Ye Antru ID nahi mili.";
+    } catch (e) { if (seq === recipSeq) box.textContent = ""; }
+  }
+  $("sendTo").addEventListener("input", lookupRecipient);
 
   let verifiedRecipient = null;
   async function verifyRecipient() {
     const id=$("sendTo").value.trim().toUpperCase();
     if(!/^ANTRU\d{6}$/.test(id)) { verifiedRecipient=null; $("recipientPreview").style.display="none"; toast("Sahi Antru ID daalein.","err"); return null; }
     if(id===profile?.antruId){verifiedRecipient=null;toast("Aap khud ko coins nahi bhej sakte.","err");return null;}
-    $("verifyRecipientBtn").disabled=true;
     try {
       const idSnap=await withTimeout(getDoc(doc(db,"antruIds",id)));
       if(!idSnap.exists()) throw new Error("Ye Antru ID nahi mili.");
       const idData=idSnap.data();
-      if(!idData.uid) throw new Error("Recipient details incomplete hain.");
-      if((idData.status||"active")==="frozen") throw new Error("Recipient account frozen hai.");
+      if(idData.status==="frozen") throw new Error("Recipient account frozen hai.");
       verifiedRecipient={uid:idData.uid,antruId:id,name:idData.name||"Antru User"};
       $("recipientPreview").innerHTML=`<b>Recipient verified</b><br>${esc(verifiedRecipient.name)}<br><span class="muted">${esc(verifiedRecipient.antruId)}</span>`;
       $("recipientPreview").style.display="block"; return verifiedRecipient;
     } catch(e){verifiedRecipient=null;$("recipientPreview").style.display="none";toast(e.message||friendlyError(e),"err");return null;}
-    finally{$("verifyRecipientBtn").disabled=false;}
   }
-  $("verifyRecipientBtn").addEventListener("click",verifyRecipient);
   $("sendTo").addEventListener("input",()=>{verifiedRecipient=null;$("recipientPreview").style.display="none";});
   $("sendBtn").onclick=async()=>{
     const id=$("sendTo").value.trim().toUpperCase(), amount=Number($("sendAmount").value);
@@ -915,15 +1536,15 @@
         const senderRef=doc(db,"users",user.uid), idRef=doc(db,"antruIds",id);
         const [senderSnap,idSnap]=await Promise.all([tx.get(senderRef),tx.get(idRef)]);
         if(!senderSnap.exists()||!idSnap.exists()||idSnap.data().uid!==recipient.uid)throw new Error("Recipient details badal gaye. Dobara verify karein.");
-        const sender=senderSnap.data(), receiver=idSnap.data();
-        if(sender.status==="frozen"||(receiver.status||"active")==="frozen")throw new Error("Frozen account transfer nahi kar sakta.");
+        const sender=senderSnap.data();
+        if(sender.status==="frozen"||idSnap.data().status==="frozen")throw new Error("Frozen account transfer nahi kar sakta.");
         if((sender.balance||0)<amount)throw new Error("Wallet balance kam hai.");
         tx.update(senderRef,{balance:(sender.balance||0)-amount,lastTransferRequestId:requestId});
-        const senderTxId=requestId+"_sender", receiverName=receiver.name||recipient.name||"Antru User";
-        tx.set(doc(db,"transferRequests",requestId),{senderUid:user.uid,senderName:sender.name||profile.name,senderAntruId:sender.antruId||profile.antruId,receiverUid:recipient.uid,receiverName,receiverAntruId:id,senderTransactionId:senderTxId,amount,status:"Pending",createdAt:serverTimestamp()});
-        tx.set(doc(db,"transactions",senderTxId),{uid:user.uid,title:`Transfer to ${receiverName} (${id}) — Pending approval`,amount:-amount,transferId:requestId,counterpartyUid:recipient.uid,counterpartyName:receiverName,counterpartyAntruId:id,status:"Pending",createdAt:serverTimestamp()});
+        const senderTxId=requestId+"_sender";
+        tx.set(doc(db,"transferRequests",requestId),{senderUid:user.uid,senderName:sender.name||profile.name,senderAntruId:sender.antruId||profile.antruId,receiverUid:recipient.uid,receiverName:recipient.name,receiverAntruId:id,senderTransactionId:senderTxId,amount,status:"Pending",createdAt:serverTimestamp()});
+        tx.set(doc(db,"transactions",senderTxId),{uid:user.uid,title:`Transfer to ${recipient.name} (${id}) — Pending approval`,amount:-amount,transferId:requestId,counterpartyUid:recipient.uid,counterpartyName:recipient.name,counterpartyAntruId:id,status:"Pending",createdAt:serverTimestamp()});
       }));
-      stopScan();closeModal("sendModal");toast(`${fmt(amount)} § ki request admin ko bhej di gayi.`);
+      stopScan();closeModal("sendModal");showPaymentSuccess(id,amount);
     }catch(e){toast(e.message||friendlyError(e),"err");}
     finally{$("sendBtn").disabled=false;}
   };
@@ -980,8 +1601,9 @@
     const name = $("pName").value.trim();
     if (!name) return toast("Naam khali nahi ho sakta.", "err");
     try {
-      await withTimeout(updateDoc(doc(db, "users", user.uid), { name }));
-      toast("Naam save ho gaya.");
+      await withTimeout(updateDoc(doc(db, "users", user.uid), { name, nameLower:name.toLowerCase() }));
+      if(profile?.antruId) await withTimeout(updateDoc(doc(db,"antruIds",profile.antruId),{name,nameLower:name.toLowerCase()}));
+      toast("Naam save ho gaya. Search mein updated naam dikhega.");
     } catch (e) { toast(friendlyError(e), "err"); }
   });
 
@@ -1002,8 +1624,132 @@
     } finally { $("changePassBtn").disabled = false; }
   });
 
-  // ---------- Keep my name in sync for the transfer receipt ----------
-  // (name changes are saved on users/{uid}; antruIds keeps the name used at signup)
+  // ---------- Keep directory name in sync ----------
+
+  // ---------- Home layout behaviour ----------
+  $("checkBalBtn").onclick = () => {
+    if (!profile) return;
+    $("balSheetAmt").textContent = fmt(profile.balance);
+    openModal("balanceModal");
+  };
+  $("balAddBtn").onclick = () => {
+    closeModal("balanceModal");
+    $("paymentResult").style.display = "none";
+    $("coinAmount").value = "";
+    openModal("addModal");
+  };
+  $("btnSendQuick").onclick = () => { $("sendTo").value = ""; lookupRecipient(); $("sendAmount").value = ""; openModal("sendModal"); };
+  // Scan banner: the existing handler opens Send; this starts the camera once it is open
+  $("btnScan").addEventListener("click", () => setTimeout(startScan, 350));
+
+  function openSendTo(id) {
+    $("sendTo").value = id;
+    lookupRecipient();
+    $("sendAmount").value = "";
+    openModal("sendModal");
+    setTimeout(() => $("sendAmount").focus(), 200);
+  }
+
+  // Search by exact Antru ID, or by name prefix (case-sensitive, as stored at signup)
+  let searchTimer = null, searchSeq = 0;
+  const searchInput = $("searchInput");
+  searchInput.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => runSearch(searchInput.value.trim()), 300);
+  });
+  searchInput.addEventListener("focus", () => { if (searchInput.value.trim()) runSearch(searchInput.value.trim()); });
+  document.addEventListener("click", e => { if (!$("searchBox").contains(e.target)) $("searchDrop").style.display = "none"; });
+
+  async function runSearch(q) {
+    const seq = ++searchSeq;
+    const drop = $("searchDrop");
+    if (q.length < 2) { drop.style.display = "none"; return; }
+    drop.style.display = "block";
+    drop.innerHTML = '<div class="empty" style="padding:14px">Dhoond rahe hain…</div>';
+    let results = [];
+    try {
+      if (/^ANTRU\d{6}$/i.test(q)) {
+        const s = await withTimeout(getDoc(doc(db, "antruIds", q.toUpperCase())));
+        if (s.exists()) results = [{ id: q.toUpperCase(), name: s.data().name }];
+      } else {
+        let s;
+        try { s = await withTimeout(getDocs(query(collection(db, "antruIds"), where("nameLower", ">=", q.toLowerCase()), where("nameLower", "<=", q.toLowerCase() + "\uf8ff"), limit(8)))); }
+        catch { s = await withTimeout(getDocs(query(collection(db, "antruIds"), where("name", ">=", q), where("name", "<=", q + "\uf8ff"), limit(8)))); }
+        results = s.docs.map(d => ({ id: d.id, name: d.data().name }));
+      }
+    } catch (e) {
+      if (seq === searchSeq) drop.innerHTML = `<div class="empty" style="padding:14px">${esc(friendlyError(e))}</div>`;
+      return;
+    }
+    if (seq !== searchSeq) return;
+    results = results.filter(r => !profile || r.id !== profile.antruId);
+    drop.innerHTML = results.length
+      ? results.map(r => `<button class="s-item" data-id="${esc(r.id)}"><span class="avatar" style="width:40px;height:40px;font-size:14px">${esc(initials(r.name))}</span><span class="grow"><b>${esc(r.name)}</b><small>${esc(r.id)}</small></span></button>`).join("")
+      : '<div class="empty" style="padding:14px">Koi user nahi mila.</div>';
+  }
+  $("searchDrop").addEventListener("click", e => {
+    const b = e.target.closest("[data-id]"); if (!b) return;
+    $("searchDrop").style.display = "none";
+    searchInput.value = "";
+    openSendTo(b.dataset.id);
+  });
+
+  // Recommended = recent transfer counterparties (use stable ID fields, not old title text).
+  let recSeq = 0;
+  async function refreshRecommended() {
+    const seq = ++recSeq;
+    const ids = [];
+    for (const t of txs) {
+      const titleMatch=/\((ANTRU\d{6})\)/i.exec(t.title||"");
+      const oldMatch=/Sent to (ANTRU\d{6})/i.exec(t.title||"");
+      const id=String(t.counterpartyAntruId||t.receiverAntruId||(titleMatch&&titleMatch[1])||(oldMatch&&oldMatch[1])||"").toUpperCase();
+      if(/^ANTRU\d{6}$/.test(id) && !ids.includes(id)) ids.push(id);
+      if (ids.length >= 8) break;
+    }
+    if (!ids.length) {
+      $("recList").innerHTML = '<div class="empty" style="padding:14px">Pay karke yahan logon ko dekhein.</div>';
+      return;
+    }
+    const items = (await Promise.all(ids.map(async id => {
+      try { const s = await getDoc(doc(db, "antruIds", id)); return s.exists() ? { id, name: s.data().name } : null; }
+      catch (e) { return null; }
+    }))).filter(Boolean);
+    if (seq !== recSeq) return;
+    $("recList").innerHTML = items.length ? items.map(r => `
+      <button class="rec" data-id="${esc(r.id)}">
+        <span class="circle">${esc(initials(r.name))}</span>
+        <span class="nm">${esc(r.name.split(" ")[0])}</span>
+      </button>`).join("") : '<div class="empty" style="padding:14px">Abhi recent payments nahi hain. Kisi ko pay karne ke baad yahan dikhega.</div>';
+  }
+  $("recList").addEventListener("click", e => {
+    const b = e.target.closest("[data-id]"); if (b) openSendTo(b.dataset.id);
+  });
+
 </script>
+<!-- ============ Payment success ============ -->
+<div class="success-screen" id="successScreen" role="dialog" aria-label="Payment successful">
+  <div class="ss-top">
+    <div class="ss-tick"><svg viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <div class="ss-title">Payment Successful</div>
+    <div class="ss-date" id="ssDate"></div>
+  </div>
+  <div class="ss-card">
+    <div class="ss-row">
+      <div class="ss-avatar" id="ssAvatar">§</div>
+      <div style="min-width:0"><div class="ss-name" id="ssName"></div><div class="ss-id" id="ssId"></div></div>
+    </div>
+    <div class="ss-amt" id="ssAmt"></div>
+    <div class="ss-actions">
+      <button class="ss-btn" id="ssDetails" type="button">View Details</button>
+      <button class="ss-btn" id="ssShare" type="button">Share Receipt</button>
+    </div>
+  </div>
+  <section class="ss-ads" id="ssAds" style="display:none">
+    <div class="ads-track" id="ssTrack"></div>
+    <div class="ads-dots" id="ssDots"></div>
+    <span class="ads-tag">AD</span>
+  </section>
+  <div class="ss-foot"><button class="ss-done" id="ssDone" type="button">DONE</button></div>
+</div>
 </body>
 </html>
