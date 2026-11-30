@@ -278,10 +278,12 @@
     .sb-text-img{position:absolute;margin:0;font-size:58px;font-weight:900;line-height:.92;letter-spacing:-1.2px;text-transform:lowercase;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6);display:flex;flex-direction:column;pointer-events:none;z-index:1}
     .sb-text-img[hidden]{display:none}
     .sb-text-img span{display:block}
-    .scan-banner.has-img{padding:0;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#120e26}
-    .scan-banner.has-img::before,.scan-banner.has-img .sb-sub,.scan-banner.has-img .sb-qr,.scan-banner.has-img .sb-text{display:none}
+    .scan-banner.has-img{padding:28px 26px;background-size:cover;background-position:center;background-repeat:no-repeat;background-color:#120e26}
+    .scan-banner.has-img::before{background:linear-gradient(180deg,rgba(0,0,0,.20),rgba(0,0,0,.06) 52%,rgba(0,0,0,.24));z-index:0}
+    .scan-banner.has-img .sb-text,.scan-banner.has-img .sb-sub,.scan-banner.has-img .sb-qr{z-index:1}
+    .scan-banner.has-img .sb-text{text-shadow:0 4px 18px rgba(0,0,0,.75)}
+    .scan-banner.has-img .sb-sub{text-shadow:0 2px 8px rgba(0,0,0,.8)}
     .scan-banner.has-img{box-shadow:0 0 0 3px #000,0 0 26px 8px #000,0 26px 56px rgba(0,0,0,.95)}
-    .scan-banner.has-img .sb-text{text-shadow:0 4px 18px rgba(0,0,0,.6)}
     .ads-track-wrap{position:relative}
     .success-screen{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;overflow-y:auto;background:#eef6ee;color:#14291a}
     .success-screen.show{display:flex;animation:ssIn .35s ease both}
@@ -981,7 +983,7 @@
     for (let i = 0; i < 8; i++) {
       const antruId = randomAntruId();
       const batch = writeBatch(db);
-      batch.set(doc(db, "antruIds", antruId), { uid: u.uid, name, nameLower: name.toLowerCase(), status: "active" });
+      batch.set(doc(db, "antruIds", antruId), { uid: u.uid, name, nameLower: name.toLowerCase() });
       batch.set(doc(db, "users", u.uid), { antruId, name, nameLower: name.toLowerCase(), email: u.email || "", phone: u.phoneNumber || "", balance: 0, status: "active", createdAt: serverTimestamp() });
       try { await withTimeout(batch.commit()); return; }
       catch (e) {
@@ -1329,14 +1331,18 @@
     if (scanSq.image) {
       b.classList.add("has-img");
       b.style.backgroundImage = `url("${scanSq.image}")`;
+      // Uploaded image stays clean; Scan and Pay remains selectable HTML text above it.
+      placeLabel(t, scanSq.pos || "top-left");
     } else {
-      b.classList.remove("has-img"); b.style.backgroundImage = ""; t.removeAttribute("style");
+      b.classList.remove("has-img");
+      b.style.backgroundImage = "";
+      t.removeAttribute("style");
     }
     const hb = $("homeBg"), ht = $("homeBgText");
     if (scanBg.image) {
       hb.style.backgroundImage = `url("${scanBg.image}")`;
       hb.classList.add("on");
-      ht.hidden = true;   // text is already baked into the admin image
+      ht.hidden = true;   // Existing home-background behavior intentionally unchanged.
     } else {
       hb.classList.remove("on"); hb.style.backgroundImage = ""; ht.hidden = true;
     }
@@ -1514,9 +1520,10 @@
     try {
       const idSnap=await withTimeout(getDoc(doc(db,"antruIds",id)));
       if(!idSnap.exists()) throw new Error("Ye Antru ID nahi mili.");
-      const idData=idSnap.data();
-      if(idData.status==="frozen") throw new Error("Recipient account frozen hai.");
-      verifiedRecipient={uid:idData.uid,antruId:id,name:idData.name||"Antru User"};
+      const idData=idSnap.data(), uSnap=await withTimeout(getDoc(doc(db,"users",idData.uid)));
+      if(!uSnap.exists()) throw new Error("Recipient profile nahi mila.");
+      const u=uSnap.data(); if(u.status==="frozen") throw new Error("Recipient account frozen hai.");
+      verifiedRecipient={uid:idData.uid,antruId:u.antruId||id,name:u.name||idData.name||"Antru User"};
       $("recipientPreview").innerHTML=`<b>Recipient verified</b><br>${esc(verifiedRecipient.name)}<br><span class="muted">${esc(verifiedRecipient.antruId)}</span>`;
       $("recipientPreview").style.display="block"; return verifiedRecipient;
     } catch(e){verifiedRecipient=null;$("recipientPreview").style.display="none";toast(e.message||friendlyError(e),"err");return null;}
@@ -1533,16 +1540,16 @@
     $("sendBtn").disabled=true;
     try{
       await withTimeout(runTransaction(db,async tx=>{
-        const senderRef=doc(db,"users",user.uid), idRef=doc(db,"antruIds",id);
-        const [senderSnap,idSnap]=await Promise.all([tx.get(senderRef),tx.get(idRef)]);
-        if(!senderSnap.exists()||!idSnap.exists()||idSnap.data().uid!==recipient.uid)throw new Error("Recipient details badal gaye. Dobara verify karein.");
-        const sender=senderSnap.data();
-        if(sender.status==="frozen"||idSnap.data().status==="frozen")throw new Error("Frozen account transfer nahi kar sakta.");
+        const senderRef=doc(db,"users",user.uid), receiverRef=doc(db,"users",recipient.uid), idRef=doc(db,"antruIds",id);
+        const [senderSnap,receiverSnap,idSnap]=await Promise.all([tx.get(senderRef),tx.get(receiverRef),tx.get(idRef)]);
+        if(!senderSnap.exists()||!receiverSnap.exists()||!idSnap.exists()||idSnap.data().uid!==recipient.uid)throw new Error("Recipient details badal gaye. Dobara verify karein.");
+        const sender=senderSnap.data(), receiver=receiverSnap.data();
+        if(sender.status==="frozen"||receiver.status==="frozen")throw new Error("Frozen account transfer nahi kar sakta.");
         if((sender.balance||0)<amount)throw new Error("Wallet balance kam hai.");
         tx.update(senderRef,{balance:(sender.balance||0)-amount,lastTransferRequestId:requestId});
         const senderTxId=requestId+"_sender";
-        tx.set(doc(db,"transferRequests",requestId),{senderUid:user.uid,senderName:sender.name||profile.name,senderAntruId:sender.antruId||profile.antruId,receiverUid:recipient.uid,receiverName:recipient.name,receiverAntruId:id,senderTransactionId:senderTxId,amount,status:"Pending",createdAt:serverTimestamp()});
-        tx.set(doc(db,"transactions",senderTxId),{uid:user.uid,title:`Transfer to ${recipient.name} (${id}) — Pending approval`,amount:-amount,transferId:requestId,counterpartyUid:recipient.uid,counterpartyName:recipient.name,counterpartyAntruId:id,status:"Pending",createdAt:serverTimestamp()});
+        tx.set(doc(db,"transferRequests",requestId),{senderUid:user.uid,senderName:sender.name||profile.name,senderAntruId:sender.antruId||profile.antruId,receiverUid:recipient.uid,receiverName:receiver.name||recipient.name,receiverAntruId:receiver.antruId||id,senderTransactionId:senderTxId,amount,status:"Pending",createdAt:serverTimestamp()});
+        tx.set(doc(db,"transactions",senderTxId),{uid:user.uid,title:`Transfer to ${receiver.name||recipient.name} (${receiver.antruId||id}) — Pending approval`,amount:-amount,transferId:requestId,counterpartyUid:recipient.uid,counterpartyName:receiver.name||recipient.name,counterpartyAntruId:receiver.antruId||id,status:"Pending",createdAt:serverTimestamp()});
       }));
       stopScan();closeModal("sendModal");showPaymentSuccess(id,amount);
     }catch(e){toast(e.message||friendlyError(e),"err");}
